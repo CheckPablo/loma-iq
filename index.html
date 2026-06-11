@@ -1,0 +1,727 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.slide{background:#1a202c;border-radius:12px;padding:24px 20px 16px;font-family:var(--font-sans,sans-serif)}
+.slide-header{text-align:center;margin-bottom:18px}
+.slide-eyebrow{font-size:9px;font-weight:500;letter-spacing:2.5px;color:#D4AF37;text-transform:uppercase;margin-bottom:4px}
+.slide-title-main{font-size:15px;font-weight:500;color:#fff;letter-spacing:0.5px}
+.main-grid{display:grid;grid-template-columns:168px 64px 130px 60px 1fr;gap:0;align-items:center;min-height:560px}
+.inputs-col{display:flex;flex-direction:column;gap:20px;justify-content:center;height:100%}
+.ibox{border:1px solid rgba(0,0,128,0.7);border-radius:7px;padding:11px 10px;background:rgba(0,0,128,0.1);position:relative;min-height:130px}
+.ibox-accent{position:absolute;inset:-1px;border-radius:8px;border:1px solid rgba(212,175,55,0.3);pointer-events:none}
+.ibox-hdr{display:flex;align-items:center;gap:7px;margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid rgba(212,175,55,0.2)}
+.ibox-ico{color:#D4AF37;font-size:13px;flex-shrink:0}
+.ibox-t{font-size:9px;font-weight:500;color:#D4AF37;letter-spacing:0.4px;line-height:1.2}
+.ibox-s{font-size:7.5px;color:rgba(255,255,255,0.4);margin-top:1px}
+.ibox-b{font-size:8px;color:rgba(255,255,255,0.6);line-height:1.55}
+.icon-row{display:flex;gap:4px;align-items:center;margin-bottom:6px}
+.mini-icon{width:16px;height:12px;border-radius:2px;background:rgba(0,0,128,0.45);border:1px solid rgba(212,175,55,0.35);display:flex;align-items:center;justify-content:center}
+.arr-sm{width:8px;height:1px;background:#D4AF37;position:relative;flex-shrink:0}
+.arr-sm::after{content:'';position:absolute;right:-3px;top:-2.5px;border:2.5px solid transparent;border-left:3.5px solid #D4AF37}
+.xls-stack{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
+.xls-row{height:6px;border-radius:1px;border:1px solid rgba(212,175,55,0.25);background:rgba(0,0,128,0.3);display:flex;align-items:center;padding:0 2px;gap:2px}
+.xc{flex:1;height:2.5px;background:rgba(255,255,255,0.15);border-radius:.5px}
+.xc.g{background:rgba(52,211,153,0.4)}
+.flow-col{display:flex;align-items:center;justify-content:center;height:100%}
+.flow-svg{width:64px;height:100%}
+.central-col{display:flex;align-items:center;justify-content:center;height:100%}
+.node-ring{width:126px;height:126px;border-radius:50%;border:2px solid #D4AF37;background:#050520;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:0 0 0 5px rgba(212,175,55,0.07),0 0 0 10px rgba(0,0,128,0.1)}
+.node-ring::before{content:'';position:absolute;inset:5px;border-radius:50%;border:1px solid rgba(212,175,55,0.2)}
+.loma-w{font-size:20px;font-weight:500;color:#D4AF37;letter-spacing:2px;line-height:1}
+.loma-iq{font-size:8px;color:rgba(212,175,55,0.55);letter-spacing:3.5px;margin-top:2px}
+.loma-tag{font-size:6.5px;color:rgba(255,255,255,0.3);margin-top:5px;letter-spacing:0.8px;text-transform:uppercase}
+.branch-col{display:flex;align-items:center;justify-content:center;height:100%}
+.branch-svg{width:60px}
+.mockups-col{display:flex;flex-direction:column;gap:9px;padding-left:44px}
+.mcard{background:#fff;border-radius:6px;overflow:hidden;width:100%}
+.mhdr{background:#000080;padding:4px 9px;display:flex;align-items:center;justify-content:space-between}
+.mhdr-title{font-size:7.5px;font-weight:500;color:#fff;letter-spacing:0.7px;text-transform:uppercase}
+.mdots{display:flex;gap:3px}
+.mdot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.25)}
+.mdot.g{background:#D4AF37}
+.mbody{padding:7px 9px}
+.dash-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-bottom:6px}
+.dpill{background:#f0f4ff;border:1px solid #000080;border-radius:3px;padding:3px 4px;text-align:center}
+.dpill.r{border-color:#b91c1c;background:#fff1f1}
+.dpill.g{border-color:#15803d;background:#f0fdf4}
+.dpill.a{border-color:#92400e;background:#fffbeb}
+.dv{font-size:10px;font-weight:500;color:#000080;display:block;line-height:1.1}
+.dv.r{color:#b91c1c}.dv.gr{color:#15803d}.dv.a{color:#92400e}
+.dl{font-size:6px;color:#666;display:block;margin-top:1px;line-height:1.1}
+.mchart{display:flex;align-items:flex-end;gap:2px;height:22px}
+.bar{flex:1;border-radius:1.5px 1.5px 0 0;background:#000080;opacity:.65}
+.bar.gold{background:#D4AF37;opacity:.9}
+.bar.red{background:#b91c1c;opacity:.65}
+.bar.teal{background:#0f766e;opacity:.7}
+.clabels{display:flex;justify-content:space-between;margin-top:2px}
+.clabel{font-size:5.5px;color:#aaa}
+.ptable{width:100%;border-collapse:collapse;font-size:7px;table-layout:fixed}
+.ptable th{background:#f5f5f5;color:#000080;font-weight:500;padding:3px 5px;text-align:left;border-bottom:1px solid #e0e0e0;font-size:6.5px}
+.ptable td{padding:3.5px 5px;color:#333;border-bottom:1px solid #f5f5f5}
+.ptable tr:last-child td{border-bottom:none}
+.tag3{display:inline-block;background:#dbeafe;color:#1e3a8a;border-radius:2px;padding:1px 4px;font-size:6.5px;font-weight:500}
+.tag6{display:inline-block;background:#fef3c7;color:#78350f;border-radius:2px;padding:1px 4px;font-size:6.5px;font-weight:500}
+.amtg{color:#78350f;font-weight:500}
+.pen{color:#b91c1c;font-size:6px}
+.group-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:5px}
+.gpill{background:#f0fdf4;border:1px solid #15803d;border-radius:3px;padding:3px 5px}
+.gv{font-size:9px;font-weight:500;color:#15803d;display:block}
+.gl{font-size:6px;color:#666;display:block;margin-top:1px}
+.g-progress{margin-top:4px}
+.g-prog-label{font-size:6px;color:#555;margin-bottom:2px}
+.g-bar-bg{background:#e5e7eb;border-radius:2px;height:5px;width:100%;overflow:hidden}
+.g-bar-fill{height:5px;border-radius:2px;background:#000080}
+.rbz-row{display:flex;gap:4px;margin-bottom:5px}
+.rbz-pill{flex:1;background:#f5f3ff;border:1px solid #6d28d9;border-radius:3px;padding:3px 5px;text-align:center}
+.rbz-v{font-size:8.5px;font-weight:500;color:#4c1d95;display:block}
+.rbz-l{font-size:6px;color:#7c3aed;display:block;margin-top:1px}
+.rbz-status{display:flex;align-items:center;gap:5px;margin-top:4px}
+.rbz-dot{width:6px;height:6px;border-radius:50%;background:#15803d;flex-shrink:0}
+.rbz-txt{font-size:7px;color:#166534}
+.rbz-btn{margin-left:auto;background:#000080;border-radius:3px;padding:2px 7px}
+.rbz-btn-t{font-size:6.5px;color:#D4AF37;font-weight:500;letter-spacing:.4px}
+.coll-table{width:100%;border-collapse:collapse;font-size:7px;table-layout:fixed}
+.coll-table th{background:#fef9c3;color:#713f12;font-size:6.5px;font-weight:500;padding:2.5px 5px;border-bottom:1px solid #fde68a}
+.coll-table td{padding:3px 5px;color:#333;border-bottom:1px solid #f9fafb}
+.coll-table tr:last-child td{border-bottom:none}
+.days-badge{display:inline-block;border-radius:2px;padding:1px 4px;font-size:6px;font-weight:500}
+.days-red{background:#fee2e2;color:#991b1b}
+.days-amber{background:#fef3c7;color:#78350f}
+.days-blue{background:#dbeafe;color:#1e3a8a}
+.wa-hdr{background:#075e54;padding:4px 9px;display:flex;align-items:center;gap:6px}
+.wa-av{width:20px;height:20px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:500;color:#fff;flex-shrink:0}
+.wa-nm{font-size:7.5px;font-weight:500;color:#fff}
+.wa-st{font-size:6px;color:rgba(255,255,255,.65)}
+.wa-exp{margin-left:auto;font-size:6.5px;color:#D4AF37;font-weight:500;letter-spacing:.4px}
+.wa-body{background:#ece5dd;padding:7px 9px 6px}
+.wa-bubble{background:#fff;border-radius:0 7px 7px 7px;padding:6px 8px;max-width:95%;margin-bottom:4px;position:relative}
+.wa-bubble::before{content:'';position:absolute;top:0;left:-5px;border:5px solid transparent;border-top:5px solid #fff;border-right:0}
+.wa-msg{font-size:7px;color:#222;line-height:1.55}
+.wa-msg strong{color:#000080}
+.wa-time{font-size:5.5px;color:#999;text-align:right;margin-top:2px}
+.wa-snd{display:flex;align-items:center;gap:4px;background:#000080;border-radius:3px;padding:3px 7px;width:fit-content;margin-top:4px}
+.wa-snd-t{font-size:6.5px;color:#D4AF37;font-weight:500;letter-spacing:.4px}
+.outputs-col{display:flex;flex-direction:column;gap:6px;justify-content:center;padding-left:8px}
+.out-pill{border:1px solid rgba(212,175,55,0.4);border-radius:4px;background:rgba(212,175,55,0.06);padding:5px 8px;display:flex;align-items:center;gap:5px}
+.out-icon{font-size:11px;color:#D4AF37}
+.out-label{font-size:7.5px;color:rgba(255,255,255,0.65);line-height:1.3}
+.out-label strong{color:#D4AF37;font-weight:500;display:block;font-size:8px}
+.footer-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(212,175,55,0.15)}
+.fbadge{display:flex;align-items:center;gap:5px}
+.fbadge-icon{font-size:10px;color:#D4AF37}
+.fbadge-t{font-size:7px;color:rgba(255,255,255,0.45);letter-spacing:.3px}
+.fdivider{width:1px;height:16px;background:rgba(212,175,55,0.2)}
+
+
+/* ============================
+   MOBILE LOMA iQ VERSION
+   ============================ */
+
+@media(max-width:600px){
+
+.slide{
+    padding:20px 14px;
+    border-radius:0;
+}
+
+
+.slide-header{
+    margin-bottom:20px;
+}
+
+
+.slide-eyebrow{
+    font-size:9px;
+    letter-spacing:1.5px;
+}
+
+
+.slide-title-main{
+    font-size:18px;
+    line-height:1.4;
+}
+
+
+/* Change horizontal architecture into vertical */
+
+.main-grid{
+
+    display:flex;
+    flex-direction:column;
+    min-height:auto;
+    gap:22px;
+
+}
+
+
+/* Inputs */
+
+.inputs-col{
+
+    width:100%;
+    gap:15px;
+
+}
+
+
+.ibox{
+
+    min-height:auto;
+    padding:16px;
+
+}
+
+
+.ibox-t{
+    font-size:12px;
+}
+
+
+.ibox-s{
+    font-size:10px;
+}
+
+
+.ibox-b{
+    font-size:11px;
+}
+
+
+
+
+/* Hide desktop connectors */
+
+.flow-col,
+.branch-col{
+
+    display:none;
+
+}
+
+
+/* Engine */
+
+.central-col{
+
+    order:-1;
+
+}
+
+
+.node-ring{
+
+    width:170px;
+    height:170px;
+
+}
+
+
+.loma-w{
+
+    font-size:32px;
+
+}
+
+
+.loma-iq{
+
+    font-size:12px;
+
+}
+
+
+/* Mockups */
+
+.mockups-col{
+
+    width:100%;
+    padding-left:0;
+    gap:18px;
+
+}
+
+
+.mcard{
+
+    width:100%;
+    border-radius:14px;
+
+}
+
+
+.mhdr{
+
+    padding:12px 15px;
+
+}
+
+
+.mhdr-title{
+
+    font-size:12px;
+
+}
+
+
+.mbody{
+
+    padding:15px;
+
+}
+
+
+
+/* Dashboard metrics */
+
+.dash-grid{
+
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+
+}
+
+
+.dpill{
+
+    padding:10px;
+
+}
+
+
+.dv{
+
+    font-size:20px;
+
+}
+
+
+.dl{
+
+    font-size:10px;
+
+}
+
+
+
+/* Bigger charts */
+
+.mchart{
+
+    height:70px;
+
+}
+
+
+/* Planner */
+
+.ptable th,
+.ptable td{
+
+    font-size:10px;
+    padding:8px;
+
+}
+
+
+
+
+/* Group lending */
+
+.gv{
+
+    font-size:15px;
+
+}
+
+
+.gl{
+
+    font-size:10px;
+
+}
+
+
+
+
+/* Collections */
+
+.coll-table{
+
+    font-size:10px;
+
+}
+
+
+.coll-table th{
+
+    font-size:9px;
+
+}
+
+
+.coll-table td{
+
+    padding:8px 5px;
+
+}
+
+
+
+
+/* WhatsApp */
+
+.wa-msg{
+
+    font-size:13px;
+    line-height:1.6;
+
+}
+
+
+.wa-nm{
+
+    font-size:12px;
+
+}
+
+
+.wa-exp{
+
+    display:none;
+
+}
+
+
+
+.wa-snd{
+
+    padding:10px 15px;
+
+}
+
+
+
+.wa-snd-t{
+
+    font-size:11px;
+
+}
+
+
+
+/* Footer */
+
+.footer-bar{
+
+    flex-wrap:wrap;
+    gap:12px;
+
+}
+
+
+.fdivider{
+
+    display:none;
+
+}
+
+
+.fbadge-t{
+
+    font-size:10px;
+
+}
+
+
+}
+
+</style>
+
+<div class="slide">
+  <div class="slide-header">
+    <div class="slide-eyebrow">LOMA iQ · Intelligence Engine · v2.0 · Full Architecture</div>
+    <div class="slide-title-main">End-to-End Loan Intelligence Platform for MFIs &amp; Lenders</div>
+  </div>
+
+  <div class="main-grid">
+
+    <!-- INPUTS -->
+    <div class="inputs-col">
+      <div class="ibox">
+        <div class="ibox-accent"></div>
+        <div class="ibox-hdr">
+          <i class="ti ti-database ibox-ico" aria-hidden="true"></i>
+          <div>
+            <div class="ibox-t">Part A: Enterprise Data</div>
+            <div class="ibox-s">Live API Integration</div>
+          </div>
+        </div>
+        <div class="icon-row">
+          <div class="mini-icon"><i class="ti ti-server" style="font-size:8px;color:#D4AF37" aria-hidden="true"></i></div>
+          <div class="arr-sm"></div>
+          <div class="mini-icon"><i class="ti ti-api" style="font-size:8px;color:#D4AF37" aria-hidden="true"></i></div>
+          <div class="arr-sm"></div>
+          <div class="mini-icon"><i class="ti ti-cloud" style="font-size:8px;color:#D4AF37" aria-hidden="true"></i></div>
+        </div>
+        <div class="ibox-b">Musoni, Mifos, Sage Pastel<br>or Core Banking APIs.</div>
+      </div>
+
+      <div class="ibox">
+        <div class="ibox-accent"></div>
+        <div class="ibox-hdr">
+          <i class="ti ti-file-spreadsheet ibox-ico" aria-hidden="true"></i>
+          <div>
+            <div class="ibox-t">Part B: Legacy Ledger Import</div>
+            <div class="ibox-s">Offline Data Ingestion</div>
+          </div>
+        </div>
+        <div class="xls-stack">
+          <div class="xls-row"><div class="xc g"></div><div class="xc"></div><div class="xc"></div></div>
+          <div class="xls-row"><div class="xc"></div><div class="xc g"></div><div class="xc"></div></div>
+          <div class="xls-row"><div class="xc"></div><div class="xc"></div><div class="xc g"></div></div>
+        </div>
+        <div class="ibox-b">CSV exports, spreadsheets<br>and manual ledgers.</div>
+      </div>
+    </div>
+
+    <!-- FLOW IN -->
+    <div class="flow-col">
+      <svg width="64" height="320" viewBox="0 0 64 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 2L8 5L2 8" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <path d="M0 80 C32 80 32 160 64 160" stroke="#D4AF37" stroke-width="1.5" fill="none" marker-end="url(#ga)"/>
+        <path d="M0 240 C32 240 32 160 64 160" stroke="#D4AF37" stroke-width="1.5" fill="none" marker-end="url(#ga)"/>
+        <circle cx="62" cy="160" r="3" fill="#D4AF37" opacity=".8"/>
+      </svg>
+    </div>
+
+    <!-- CENTRAL NODE -->
+    <div class="central-col">
+      <div class="node-ring">
+        <div class="loma-w">LOMA</div>
+        <div class="loma-iq">i Q</div>
+        <div class="loma-tag">Intelligence Engine</div>
+      </div>
+    </div>
+
+    <!-- BRANCH OUT -->
+    <div class="branch-col">
+      <svg width="60" height="560" viewBox="0 0 60 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="gb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 2L8 5L2 8" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <path d="M0 280 C28 280 28 50 60 50" stroke="#D4AF37" stroke-width="1.5" fill="none" marker-end="url(#gb)"/>
+        <path d="M0 280 C28 280 28 140 60 140" stroke="#D4AF37" stroke-width="1.5" fill="none" marker-end="url(#gb)"/>
+        <path d="M0 280 C28 280 28 232 60 232" stroke="#D4AF37" stroke-width="1.5" fill="none" marker-end="url(#gb)"/>
+        <path d="M0 280 C28 280 28 326 60 326" stroke="#D4AF37" stroke-width="1.5" fill="none" marker-end="url(#gb)"/>
+        <path d="M0 280 C28 280 28 420 60 420" stroke="#D4AF37" stroke-width="1.5" fill="none" marker-end="url(#gb)"/>
+        <path d="M0 280 C28 280 28 510 60 510" stroke="#D4AF37" stroke-width="1.5" fill="none" marker-end="url(#gb)"/>
+        <circle cx="3" cy="280" r="3" fill="#D4AF37" opacity=".7"/>
+      </svg>
+    </div>
+
+    <!-- MOCKUPS -->
+    <div class="mockups-col">
+
+      <!-- 1. Live Dashboard -->
+      <div class="mcard">
+        <div class="mhdr">
+          <div class="mhdr-title">The Live Dashboard</div>
+          <div class="mdots"><div class="mdot"></div><div class="mdot"></div><div class="mdot g"></div></div>
+        </div>
+        <div class="mbody">
+          <div class="dash-grid">
+            <div class="dpill"><span class="dv">847</span><span class="dl">Accounts</span></div>
+            <div class="dpill"><span class="dv">$1.24M</span><span class="dl">Portfolio</span></div>
+            <div class="dpill r"><span class="dv r">$186K</span><span class="dl">In Arrears</span></div>
+            <div class="dpill a"><span class="dv a">18.2%</span><span class="dl">PAR30</span></div>
+            <div class="dpill g"><span class="dv gr">4.1%</span><span class="dl">PAR90</span></div>
+          </div>
+          <div class="mchart">
+            <div class="bar" style="height:62%"></div>
+            <div class="bar gold" style="height:80%"></div>
+            <div class="bar" style="height:55%"></div>
+            <div class="bar teal" style="height:90%"></div>
+            <div class="bar red" style="height:38%"></div>
+            <div class="bar red" style="height:42%"></div>
+            <div class="bar gold" style="height:72%"></div>
+            <div class="bar teal" style="height:85%"></div>
+            <div class="bar" style="height:60%"></div>
+            <div class="bar" style="height:68%"></div>
+          </div>
+          <div class="clabels">
+            <span class="clabel">Current</span>
+            <span class="clabel">Arrears</span>
+            <span class="clabel">PAR30</span>
+            <span class="clabel">Recovered</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Catch-Up Planner -->
+      <div class="mcard">
+        <div class="mhdr">
+          <div class="mhdr-title">The Catch-Up Planner</div>
+          <div class="mdots"><div class="mdot"></div><div class="mdot g"></div><div class="mdot g"></div></div>
+        </div>
+        <div class="mbody" style="padding:5px 9px">
+          <div style="font-size:6.5px;color:#000080;font-weight:500;margin-bottom:4px">Defaulted balance: <span style="color:#b91c1c">$500.00</span> &nbsp;·&nbsp; Officer: <span style="color:#444">T. Banda · Harare Branch</span></div>
+          <table class="ptable">
+            <thead><tr><th>Plan</th><th>Monthly</th><th>Penalty</th><th>Total</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="tag3">3-Month</span></td>
+                <td style="color:#000080;font-weight:500">$176.67</td>
+                <td class="pen">+$30.00 (6%)</td>
+                <td class="amtg">$530.00</td>
+              </tr>
+              <tr>
+                <td><span class="tag6">6-Month</span></td>
+                <td style="color:#78350f;font-weight:500">$95.83</td>
+                <td class="pen">+$75.00 (15%)</td>
+                <td class="amtg">$575.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Group Lending View -->
+      <div class="mcard">
+        <div class="mhdr">
+          <div class="mhdr-title">Group Lending · Solidarity View</div>
+          <div class="mdots"><div class="mdot g"></div><div class="mdot"></div><div class="mdot"></div></div>
+        </div>
+        <div class="mbody">
+          <div class="group-grid">
+            <div class="gpill"><span class="gv">14</span><span class="gl">Members · Kuwadzana Group</span></div>
+            <div class="gpill"><span class="gv">$4,200</span><span class="gl">Group Liability</span></div>
+          </div>
+          <div class="g-progress">
+            <div class="g-prog-label">Repayment progress this cycle</div>
+            <div class="g-bar-bg"><div class="g-bar-fill" style="width:71%"></div></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:2px">
+            <span style="font-size:6px;color:#15803d;font-weight:500">$2,982 collected</span>
+            <span style="font-size:6px;color:#b91c1c">$1,218 outstanding</span>
+            <span style="font-size:6px;color:#000080">71% complete</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Collections Queue -->
+      <div class="mcard">
+        <div class="mhdr">
+          <div class="mhdr-title">Collections Queue · Officer Worklist</div>
+          <div class="mdots"><div class="mdot g"></div><div class="mdot g"></div><div class="mdot"></div></div>
+        </div>
+        <div class="mbody" style="padding:5px 9px">
+          <table class="coll-table">
+            <thead><tr><th>Client</th><th>Balance</th><th>Days</th><th>Officer</th></tr></thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:500;color:#222">Rumbi Choto</td>
+                <td style="color:#b91c1c;font-weight:500">$340</td>
+                <td><span class="days-badge days-red">92 days</span></td>
+                <td style="color:#666">T. Banda</td>
+              </tr>
+              <tr>
+                <td style="font-weight:500;color:#222">S. Dube</td>
+                <td style="color:#78350f;font-weight:500">$210</td>
+                <td><span class="days-badge days-amber">45 days</span></td>
+                <td style="color:#666">N. Moyo</td>
+              </tr>
+              <tr>
+                <td style="font-weight:500;color:#222">P. Ncube</td>
+                <td style="color:#000080;font-weight:500">$95</td>
+                <td><span class="days-badge days-blue">14 days</span></td>
+                <td style="color:#666">T. Banda</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5. RBZ Regulatory Report -->
+      <div class="mcard">
+        <div class="mhdr" style="background:#2d1b69">
+          <div class="mhdr-title">RBZ Regulatory Report · 1-Click Export</div>
+          <div class="mdots"><div class="mdot g"></div><div class="mdot g"></div><div class="mdot g"></div></div>
+        </div>
+        <div class="mbody">
+          <div class="rbz-row">
+            <div class="rbz-pill"><span class="rbz-v">$1.24M</span><span class="rbz-l">Gross Loan Book</span></div>
+            <div class="rbz-pill"><span class="rbz-v">18.2%</span><span class="rbz-l">PAR30 Ratio</span></div>
+            <div class="rbz-pill"><span class="rbz-v">847</span><span class="rbz-l">Active Borrowers</span></div>
+          </div>
+          <div class="rbz-status">
+            <div class="rbz-dot"></div>
+            <div class="rbz-txt" style="font-size:7px">RBZ Prescribed Format · June 2026 · Ready to submit</div>
+            <div class="rbz-btn"><div class="rbz-btn-t">EXPORT PDF</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. WhatsApp Export -->
+      <div class="mcard">
+        <div class="wa-hdr">
+          <div class="wa-av">TM</div>
+          <div>
+            <div class="wa-nm">Tinashe Moyo · LN-2024-0891</div>
+            <div class="wa-st">Client · Harare Branch</div>
+          </div>
+          <div class="wa-exp">1-CLICK WHATSAPP</div>
+        </div>
+        <div class="wa-body">
+          <div class="wa-bubble">
+            <div class="wa-msg">Dear <strong>Tinashe</strong>, your arrears of <strong>$500.00</strong> have been restructured. Your <strong>3-Month Plan</strong>: <strong>$176.67/mo</strong> from 1 July 2026. Reply to confirm. — LOMA iQ</div>
+            <div class="wa-time">10:42 AM ✓✓</div>
+          </div>
+          <div class="wa-snd">
+            <svg width="8" height="8" viewBox="0 0 12 12" fill="none"><path d="M1 6l9-5-3 5 3 5-9-5z" fill="#D4AF37"/></svg>
+            <div class="wa-snd-t">SEND TO CLIENT</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER TRUST BAR -->
+  <div class="footer-bar">
+    <div class="fbadge">
+      <i class="ti ti-lock fbadge-icon" aria-hidden="true"></i>
+      <span class="fbadge-t">256-bit Encryption</span>
+    </div>
+    <div class="fdivider"></div>
+    <div class="fbadge">
+      <i class="ti ti-shield-check fbadge-icon" aria-hidden="true"></i>
+      <span class="fbadge-t">RBZ Compliant</span>
+    </div>
+    <div class="fdivider"></div>
+    <div class="fbadge">
+      <i class="ti ti-server fbadge-icon" aria-hidden="true"></i>
+      <span class="fbadge-t">Data Residency · Zimbabwe</span>
+    </div>
+    <div class="fdivider"></div>
+    <div class="fbadge">
+      <i class="ti ti-users fbadge-icon" aria-hidden="true"></i>
+      <span class="fbadge-t">Multi-Branch · Multi-Currency</span>
+    </div>
+    <div class="fdivider"></div>
+    <div class="fbadge">
+      <i class="ti ti-cloud fbadge-icon" aria-hidden="true"></i>
+      <span class="fbadge-t">99.9% Uptime SLA</span>
+    </div>
+    <div class="fdivider"></div>
+    <div class="fbadge">
+      <i class="ti ti-file-certificate fbadge-icon" aria-hidden="true"></i>
+      <span class="fbadge-t">Full Audit Trail</span>
+    </div>
+  </div>
+</div>
